@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Aura Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+        }
+
+        /* Efecto de Aura pulsante */
+        .aura-visual {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vw;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 70%);
+            z-index: -1;
+            transition: all 0.5s ease;
+        }
+
+        .speaking .aura-visual {
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, transparent 70%);
+            transform: translate(-50%, -50%) scale(1.5);
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            box-shadow: 0 0 30px rgba(0,0,0,1);
+        }
+
+        .avatar-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid #6366f1;
+            opacity: 0;
+        }
+
+        .speaking .avatar-ring {
+            animation: ring-pulse 2s infinite;
+        }
+
+        @keyframes ring-pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 0 40px 40px 40px;
+        }
+
+        .btn-call {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            transition: all 0.2s;
+        }
+
+        .btn-active {
+            background: #fff;
+            color: #000;
+        }
+
+        .btn-end {
+            background: #ef4444;
+            width: 75px;
+            height: 75px;
+        }
+
+        #subtitle {
+            height: 60px;
+            padding: 0 30px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 15px;
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aura-visual" id="bgVisual"></div>
+
+    <div class="flex flex-col items-center mt-12">
+        <div class="avatar" id="auraAvatar">
+            <div class="avatar-ring"></div>
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" y1="2" x2="12" y2="4"></line>
+                <line x1="12" y1="20" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="4" y2="12"></line>
+                <line x1="20" y1="12" x2="22" y2="12"></line>
+            </svg>
+        </div>
+        <h1 class="text-4xl font-light tracking-tight mt-6">Aura</h1>
+        <p id="statusLabel" class="text-indigo-400 text-[10px] tracking-[0.4em] uppercase font-bold mt-2">En espera</p>
+    </div>
+
+    <div id="subtitle">Toca la pantalla para iniciar la conexión</div>
+
+    <div class="control-grid">
+        <div class="flex flex-col items-center gap-2">
+            <div class="btn-call"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path></svg></div>
+            <span class="text-[10px] uppercase tracking-widest text-gray-500">Mute</span>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+            <div class="btn-call btn-end" onclick="location.reload()">
+                <svg width="32" height="32" fill="white" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" transform="rotate(135 12 12)"/></svg>
+            </div>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+            <div class="btn-call btn-active"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg></div>
+            <span class="text-[10px] uppercase tracking-widest text-gray-500">Speaker</span>
+        </div>
+    </div>
+
+    <script>
+        const API_KEY = "app-A8jZTkYejK0cyCV1BRA2y8qk";
+        const subtitle = document.getElementById('subtitle');
+        const statusLabel = document.getElementById('statusLabel');
+        const body = document.body;
+
+        let isSpeaking = false;
+        let recognition = null;
+        
+        // Verificación de compatibilidad de API de reconocimiento de voz
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'es-ES';
+            recognition.continuous = true;
+
+            recognition.onresult = (event) => {
+                const text = event.results[event.results.length - 1][0].transcript;
+                if (!isSpeaking) {
+                    subtitle.textContent = text;
+                    queryDify(text);
+                }
+            };
+        } else {
+            console.error("SpeechRecognition no es soportado en este navegador.");
+            subtitle.textContent = "Reconocimiento de voz no soportado";
+        }
+
+        // Iniciar al tocar
+        document.body.addEventListener('click', () => {
+            if (statusLabel.textContent === "En espera") {
+                startAura();
+            }
+        });
+
+        function startAura() {
+            statusLabel.textContent = "Conectado";
+            subtitle.textContent = "Aura está lista para escucharte";
+            
+            if (recognition) {
+                try {
+                    recognition.start();
+                } catch (e) {
+                    console.log("Recognition ya estaba iniciado.");
+                }
+            }
+            
+            speak("Hola. Soy Aura. He reconfigurado mis sistemas para ofrecerte la máxima claridad en tu gestión patrimonial. ¿Qué activos vamos a blindar hoy?");
+        }
+
+        async function queryDify(query) {
+            statusLabel.textContent = "Analizando...";
+            try {
+                const res = await fetch('https://api.dify.ai/v1/chat-messages', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${API_KEY}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ inputs: {}, query: query, response_mode: "blocking", user: "video-demo" })
+                });
+                const data = await res.json();
+                speak(data.answer);
+            } catch (e) {
+                statusLabel.textContent = "Error de conexión";
+            }
+        }
+
+        function speak(text) {
+            isSpeaking = true;
+            if (recognition) {
+                try {
+                    recognition.stop();
+                } catch (e) {}
+            }
+            
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'es-ES';
+            utter.rate = 1.0;
+            
+            // Buscar voz premium si existe
+            const voices = window.speechSynthesis.getVoices();
+            utter.voice = voices.find(v => v.name.includes('Lucia') || v.name.includes('Monica') || v.lang.includes('es')) || voices[0];
+
+            utter.onstart = () => {
+                body.classList.add('speaking');
+                statusLabel.textContent = "Aura hablando";
+            };
+            utter.onend = () => {
+                body.classList.remove('speaking');
+                isSpeaking = false;
+                statusLabel.textContent = "Escuchando...";
+                if (recognition) {
+                    try {
+                        recognition.start();
+                    } catch (e) {}
+                }
+            };
+            window.speechSynthesis.speak(utter);
+        }
+
+        // Cargar voces para SpeechSynthesis (algunos navegadores las cargan asíncronamente)
+        window.speechSynthesis.getVoices();
+    </script>
+</body>
+</html>
